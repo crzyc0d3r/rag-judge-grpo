@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="357" height="772" viewBox="0 0 357 772" role="img" aria-labelledby="title description">
+  <title id="title">Scoring RAG responses for GRPO workflow from query to grpo/trainer_stub.py</title>
+  <desc id="description">query → rag/retriever.py TF-IDF retrieval. rag/retriever.py TF-IDF retrieval → rag/pipeline.py generate candidate group. rag/pipeline.py generate candidate group → judge/scorer.py MockRubricJudge or BiasedLengthJudge. judge/scorer.py MockRubricJudge or BiasedLengthJudge → grpo/advantage.py group-relative advantages. grpo/advantage.py group-relative advantages → grpo/trainer_stub.py reinforce / suppress / neutral.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-pen" class="glyph"><path d="M6 42l3-13L35 3l10 10-26 26-13 3ZM28 10l10 10M9 29l10 10M26 43h17"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="355" height="770" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M152.5,68.26 C152.5,77.73 152.5,88.27 152.5,98.56" class="edge-bg"/><path d="M152.5,68.26 C152.5,77.73 152.5,88.27 152.5,98.56" class="edge"/><polygon class="arrow" points="156.1,98.54 152.5,108.84 148.89,98.54"/></g>
+    <g class="gray"><path d="M152.5,189.33 C152.5,198.97 152.5,209.51 152.5,219.72" class="edge-bg"/><path d="M152.5,189.33 C152.5,198.97 152.5,209.51 152.5,219.72" class="edge"/><polygon class="arrow" points="156.1,219.58 152.5,229.88 148.89,219.58"/></g>
+    <g class="gray"><path d="M152.5,310.4 C152.5,319.93 152.5,330.43 152.5,340.85" class="edge-bg"/><path d="M152.5,310.4 C152.5,319.93 152.5,330.43 152.5,340.85" class="edge"/><polygon class="arrow" points="156.1,340.66 152.5,350.96 148.89,340.66"/></g>
+    <g class="gray"><path d="M152.5,454.47 C152.5,464.29 152.5,474.63 152.5,484.53" class="edge-bg"/><path d="M152.5,454.47 C152.5,464.29 152.5,474.63 152.5,484.53" class="edge"/><polygon class="arrow" points="156.1,484.36 152.5,494.66 148.89,484.36"/></g>
+    <g class="gray"><path d="M152.5,575.4 C152.5,584.93 152.5,595.44 152.5,605.85" class="edge-bg"/><path d="M152.5,575.4 C152.5,584.93 152.5,595.44 152.5,605.85" class="edge"/><polygon class="arrow" points="156.1,605.66 152.5,615.96 148.89,605.66"/></g>
+    <g class="ink"><rect class="node" x="79.5" y="0" width="146" height="68" rx="14"/><circle class="well" cx="110.5" cy="34" r="20"/><use xlink:href="#i-search" transform="translate(97.3,20.8) scale(.55)"/><text x="173.5" y="40" class="main">query</text></g>
+    <g class="blue"><rect class="node" x="46.5" y="113" width="212" height="76" rx="14"/><circle class="well" cx="77.5" cy="151" r="20"/><use xlink:href="#i-search" transform="translate(64.3,137.8) scale(.55)"/><text x="173.5" y="145.5" class="main">rag/retriever.py</text><text x="173.5" y="168.5" class="sub">TF-IDF retrieval</text></g>
+    <g class="green"><rect class="node" x="1.5" y="234.01" width="302" height="76" rx="14"/><circle class="well" cx="32.5" cy="272.01" r="20"/><use xlink:href="#i-pen" transform="translate(19.3,258.81) scale(.55)"/><text x="173.5" y="266.51" class="main">rag/pipeline.py</text><text x="173.5" y="289.51" class="sub">generate candidate group</text></g>
+    <g class="violet"><rect class="node" x="24.5" y="355.01" width="256" height="99" rx="14"/><circle class="well" cx="55.5" cy="404.51" r="20"/><use xlink:href="#i-scale" transform="translate(42.3,391.31) scale(.55)"/><text x="173.5" y="387.51" class="main">judge/scorer.py</text><text x="173.5" y="410.51" class="sub">MockRubricJudge or</text><text x="173.5" y="433.51" class="sub">BiasedLengthJudge</text></g>
+    <g class="blue"><rect class="node" x="0" y="499.01" width="305" height="76" rx="14"/><circle class="well" cx="31" cy="537.01" r="20"/><use xlink:href="#i-code" transform="translate(17.8,523.81) scale(.55)"/><text x="173.5" y="531.51" class="main">grpo/advantage.py</text><text x="173.5" y="554.51" class="sub">group-relative advantages</text></g>
+    <g class="ink"><rect class="node" x="22" y="620.01" width="261" height="99" rx="14"/><circle class="well" cx="53" cy="669.51" r="20"/><use xlink:href="#i-tune" transform="translate(39.8,656.31) scale(.55)"/><text x="173.5" y="652.51" class="main">grpo/trainer_stub.py</text><text x="173.5" y="675.51" class="sub">reinforce / suppress /</text><text x="173.5" y="698.51" class="sub">neutral</text></g>
+  </g>
+</svg>
