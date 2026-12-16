@@ -1,23 +1,20 @@
-# rag-judge-grpo
+# Scoring RAG responses for GRPO
 
-An LLM-as-judge reward scorer for a RAG (retrieval-augmented generation)
-task, wired into GRPO's group-relative advantage computation -- built
-from scratch and runnable offline with a deterministic mock judge.
+Score candidate answers to a retrieval-augmented generation (RAG) task and compute their group-relative advantages for GRPO. The deterministic mock judge lets you run the scoring pipeline offline.
 
 ## Why
 
-GRPO, PPO, and DPO are all reward-agnostic optimizers: give them a
-scalar reward per output and they'll optimize a policy against it. For
-math or code, a verifier gives you that reward for free -- run the code,
-check the answer. Most real agent tasks (RAG, summarization, customer
-support, anything with free-form output) have no such verifier, so
-there's nothing to optimize against by default.
+GRPO uses scalar rewards for a group of candidate responses. A code or math
+exercise may have a direct verifier. Free-form answers often need a rubric
+that accounts for several aspects of quality.
 
-The fix this project implements is **LLM-as-a-judge**: score each
-candidate output with a capable model (or, for this offline demo, an
-explicit rubric-based heuristic standing in for one) and feed those
-scores into GRPO's group-relative advantage computation -- the same
-normalization GRPO uses regardless of where the reward came from.
+This example uses a deterministic stand-in for an LLM judge. Within a group,
+the implementation subtracts the mean score and divides by the population
+standard deviation plus a small constant.
+
+```math
+A_i=\frac{r_i-\mu_{\mathrm{group}}}{\sigma_{\mathrm{group}}+10^{-6}}
+```
 
 Concretely, this project builds:
 
@@ -31,9 +28,9 @@ Concretely, this project builds:
    *deliberately biased* judge that rewards length instead -- making a
    documented judge failure mode (verbosity bias) something you can
    actually run and see change the rankings, not just read about.
-3. **GRPO's group-relative advantage step** (`grpo/`): normalize a
-   group's judge scores to zero-mean/unit-variance advantages -- no
-   value network needed -- and translate each advantage into a
+3. **GRPO's group-relative advantage step** (`grpo/`): center and scale
+   the group’s scores without a value network. Identical scores produce
+   zero advantages. Translate each advantage into a
    reinforce/suppress/neutral training signal.
 
 This is a from-scratch, dependency-free reimplementation built to
@@ -48,27 +45,20 @@ inspiration from:
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Q[query] --> R[rag/retriever.py<br/>TF-IDF retrieval]
-    R --> P[rag/pipeline.py<br/>generate candidate group]
-    P --> J[judge/scorer.py<br/>MockRubricJudge or BiasedLengthJudge]
-    J --> A[grpo/advantage.py<br/>group-relative advantages]
-    A --> T[grpo/trainer_stub.py<br/>reinforce / suppress / neutral]
-```
+![Scoring RAG responses for GRPO workflow from query to grpo/trainer_stub.py](docs/architecture.svg)
 
 ## Code map
 
 | Path | Responsibility |
 |---|---|
-| `rag/corpus.py` | Small in-memory document store for retrieval. |
-| `rag/retriever.py` | `TfidfRetriever`: pure-Python TF-IDF + cosine similarity retrieval. |
-| `rag/pipeline.py` | `generate_candidate_group()`: builds a group of 4 answer candidates of deliberately different quality for a query, standing in for several policy samples. |
-| `judge/rubric.py` | `Rubric`: named, weighted scoring criteria (groundedness / relevance / conciseness). |
-| `judge/scorer.py` | `MockRubricJudge` (default, offline, deterministic), `BiasedLengthJudge` (demonstrates a verbosity-bias failure mode), `OpenAIJudge` (optional real LLM judge, requires `OPENAI_API_KEY`). |
-| `grpo/advantage.py` | `compute_group_relative_advantages()`: GRPO's core normalization step -- standardize a group's rewards, no value network required. |
-| `grpo/trainer_stub.py` | Turns advantages into reinforce/suppress/neutral signals per candidate -- the plumbing a real policy update would consume. |
-| `cli.py` | Runs the full pipeline end to end and prints a comparison table; `--show-biased-judge` re-scores the same group with `BiasedLengthJudge` to show how judge choice changes what GRPO would reinforce. |
+| [`rag/corpus.py`](rag/corpus.py) | Small in-memory document store for retrieval. |
+| [`rag/retriever.py`](rag/retriever.py) | `TfidfRetriever`: pure-Python TF-IDF + cosine similarity retrieval. |
+| [`rag/pipeline.py`](rag/pipeline.py) | `generate_candidate_group()`: builds a group of 4 answer candidates of deliberately different quality for a query, standing in for several policy samples. |
+| [`judge/rubric.py`](judge/rubric.py) | `Rubric`: named, weighted scoring criteria (groundedness / relevance / conciseness). |
+| [`judge/scorer.py`](judge/scorer.py) | `MockRubricJudge` (default, offline, deterministic), `BiasedLengthJudge` (demonstrates a verbosity-bias failure mode), `OpenAIJudge` (optional real LLM judge, requires `OPENAI_API_KEY`). |
+| [`grpo/advantage.py`](grpo/advantage.py) | `compute_group_relative_advantages()`: GRPO's core normalization step -- standardize a group's rewards, no value network required. |
+| [`grpo/trainer_stub.py`](grpo/trainer_stub.py) | Turns advantages into reinforce/suppress/neutral signals per candidate -- the plumbing a real policy update would consume. |
+| [`cli.py`](cli.py) | Runs the full pipeline end to end and prints a comparison table; `--show-biased-judge` re-scores the same group with `BiasedLengthJudge` to show how judge choice changes what GRPO would reinforce. |
 | `tests/` | Retrieval relevance, judge score ordering (grounded > hallucinated > off-topic), the length-bias fixture, and advantage-normalization properties. |
 
 ## Run it
